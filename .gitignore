@@ -1,44 +1,17 @@
-# .gitignore
-
-# Generated files
-package/generated*
-
-# Ignore installed npm modules
+# Dependencies
 node_modules/
 
-# Ignore build tool output, e.g. code coverage
-.nyc_output/
-coverage/
-
-# Ignore API documentation
-api-docs/
-
-# Ignore folders from source code editors
-.vscode
-.idea
-
-# Ignore eleventy output - Vercel builds from source
-_site/
+# Build output (Vercel builds from source)
 public/
+.cache/
 
-# Compiled CSS - built during deploy
-src/static/css/styles.css
-src/static/css/styles.css.map
+# Local env / secrets
+.env
+.env.*
 
-# Ignore test files
-.cache
-test/stubs-layout-cache/_includes/*.js
-
-.potential_assets/
-
-# python stuff
-actq-venv/
-
-
-
-
-
-
-
-
-
+# Editors and local tools
+.vscode/
+.idea/
+.DS_Store
+.pi/
+.playwright-mcp/

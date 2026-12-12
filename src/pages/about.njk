@@ -1,28 +1,36 @@
 ---
-title: ACTQ | About Us
-layout: page.njk
+title: About
+heading: About Accounteque Services
+lead: Accounting and tax preparation for individuals and small businesses in Northbrook, IL.
+description: Accounteque Services, Inc is a Northbrook, IL accounting firm specializing in individual tax returns, small-business bookkeeping and corporate tax filing.
 permalink: /about/
+narrow: true
+cta: true
 ---
+{%- if site.owner %}
+<section class="owner" aria-labelledby="owner-heading">
+  {%- if site.owner.photo %}
+  <div class="owner__photo">{% image site.owner.photo, "Photo of " + site.owner.name, "12rem" %}</div>
+  {%- endif %}
+  <div>
+    <h2 id="owner-heading">Meet {{ site.owner.name }}{% if site.owner.credentials %}, {{ site.owner.credentials }}{% endif %}</h2>
+    {%- if site.owner.title %}<p class="owner__title">{{ site.owner.title }}</p>{% endif %}
+    <p>{{ site.owner.bio }}</p>
+  </div>
+</section>
+{%- endif %}
 
+<p>Our firm specializes in accounting and tax preparation for a wide variety of clients, including:</p>
+<ul class="checklist">
+  <li>Tax return filing and tax planning for individuals</li>
+  <li>Bookkeeping and financial statements for small businesses</li>
+  <li>Corporate tax return filing</li>
+  <li>Payroll for small businesses</li>
+</ul>
 
-<div class="about-wrapper">
-    <h2>About Accounteque Services, Inc</h2>
-    <hr>
-    <div class="about-wrapper">
-        <h6>Our company specializes in accounting and tax preparation services for a wide variety of clients. We specialize in:</h6>
-    
-    
-        <ul>
-            <li>Tax return filing and tax planning for individuals</li>
-            <li>Bookkeeping and financial statements for small businesses</li>
-            <li>Corporate tax return filing</li>
-        </ul>
-    
-        <p>Annual participation in Continuing Professional Education courses offered by local chapters of national accounting and tax associations keeps our firm on the leading edge of ever-changing tax laws and accounting methods.</p>
-    
-        <p>Computerized offices and internet access ensures clients accurate, efficient, state-of-the-art service at a competitive price.</p>
-    
-        <p>Visit the Services area of our site to learn more about the many accounting and tax services available to individuals and businesses.</p>
-        <p>Feel free to contact our office anytime at 847-768-9100. We're here to help.</p>
-    </div>
-</div>
+<h2>Staying current</h2>
+<p>Tax law changes every year. Annual Continuing Professional Education through local chapters of national accounting and tax associations keeps the firm up to date on tax laws and accounting methods.</p>
+
+<h2>Working with us</h2>
+<p>You’ll get accurate, efficient service at a competitive price. Existing clients can share documents and messages securely through our <a href="{{ site.portalUrl }}" rel="noopener">client portal</a>.</p>
+<p>See our <a href="/services/">services</a> to learn more, or call <a href="{{ site.phoneHref }}">{{ site.phone }}</a>. We’re here to help.</p>

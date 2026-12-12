@@ -1,0 +1,25 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": {{ site.name | dump | safe }},
+  "url": {{ site.url | dump | safe }},
+  "logo": "{{ site.url }}/assets/actq_logo.png",
+  "image": "{{ site.url }}/assets/og-image.png",
+  "telephone": "+1-{{ site.phone }}",
+  "faxNumber": "+1-{{ site.fax }}",
+  "email": {{ site.email | dump | safe }},
+  "address": {
+    "@type": "PostalAddress",
+    {%- if site.address.street %}
+    "streetAddress": {{ site.address.street | dump | safe }},
+    {%- endif %}
+    "addressLocality": {{ site.address.locality | dump | safe }},
+    "addressRegion": {{ site.address.region | dump | safe }},
+    "postalCode": {{ site.address.postalCode | dump | safe }},
+    "addressCountry": "US"
+  },
+  "areaServed": "Northbrook, IL",
+  "knowsAbout": ["Tax preparation", "Tax planning", "Bookkeeping", "Payroll", "Financial statements", "Business valuation"]
+}
+</script>

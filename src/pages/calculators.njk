@@ -1,0 +1,59 @@
+---
+title: Financial Calculators
+lead: Quick estimates for common money questions. Call us to talk through your own situation.
+description: Free loan payment, savings growth, savings goal and retirement calculators from Accounteque Services in Northbrook, IL.
+permalink: /calculators/
+scripts: [calculators.js]
+cta: true
+---
+<noscript><p class="notice">These calculators need JavaScript turned on in your browser.</p></noscript>
+
+<div class="calculators">
+  <form class="calc panel" data-calc="loan" aria-labelledby="loan-heading">
+    <h2 id="loan-heading">Loan &amp; mortgage payment</h2>
+    <div class="field"><label for="loan-amount">Loan amount ($)</label><input id="loan-amount" name="amount" type="number" inputmode="decimal" min="0" step="any" value="250000" required /></div>
+    <div class="field"><label for="loan-rate">Annual interest rate (%)</label><input id="loan-rate" name="rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="6.5" required /></div>
+    <div class="field"><label for="loan-years">Term (years)</label><input id="loan-years" name="years" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" required /></div>
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" for="loan-amount loan-rate loan-years" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="growth" aria-labelledby="growth-heading">
+    <h2 id="growth-heading">Savings growth</h2>
+    <div class="field"><label for="growth-start">Starting balance ($)</label><input id="growth-start" name="start" type="number" inputmode="decimal" min="0" step="any" value="10000" required /></div>
+    <div class="field"><label for="growth-monthly">Monthly contribution ($)</label><input id="growth-monthly" name="monthly" type="number" inputmode="decimal" min="0" step="any" value="300" required /></div>
+    <div class="field"><label for="growth-rate">Annual return (%)</label><input id="growth-rate" name="rate" type="number" inputmode="decimal" min="-50" max="100" step="any" value="5" required /></div>
+    <div class="field"><label for="growth-years">Years</label><input id="growth-years" name="years" type="number" inputmode="numeric" min="1" max="80" step="1" value="10" required /></div>
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" for="growth-start growth-monthly growth-rate growth-years" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="goal" aria-labelledby="goal-heading">
+    <h2 id="goal-heading">Savings goal</h2>
+    <div class="field"><label for="goal-target">Goal amount ($)</label><input id="goal-target" name="target" type="number" inputmode="decimal" min="0" step="any" value="50000" required /></div>
+    <div class="field"><label for="goal-start">Already saved ($)</label><input id="goal-start" name="start" type="number" inputmode="decimal" min="0" step="any" value="5000" required /></div>
+    <div class="field"><label for="goal-rate">Annual return (%)</label><input id="goal-rate" name="rate" type="number" inputmode="decimal" min="-50" max="100" step="any" value="4" required /></div>
+    <div class="field"><label for="goal-years">Years to reach goal</label><input id="goal-years" name="years" type="number" inputmode="numeric" min="1" max="80" step="1" value="8" required /></div>
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" for="goal-target goal-start goal-rate goal-years" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="retire" aria-labelledby="retire-heading">
+    <h2 id="retire-heading">Retirement savings</h2>
+    <div class="field-row">
+      <div class="field"><label for="retire-age">Current age</label><input id="retire-age" name="age" type="number" inputmode="numeric" min="16" max="100" step="1" value="40" required /></div>
+      <div class="field"><label for="retire-at">Retirement age</label><input id="retire-at" name="retireAt" type="number" inputmode="numeric" min="17" max="100" step="1" value="67" required /></div>
+    </div>
+    <div class="field"><label for="retire-start">Current retirement savings ($)</label><input id="retire-start" name="start" type="number" inputmode="decimal" min="0" step="any" value="100000" required /></div>
+    <div class="field"><label for="retire-monthly">Monthly contribution ($)</label><input id="retire-monthly" name="monthly" type="number" inputmode="decimal" min="0" step="any" value="800" required /></div>
+    <div class="field"><label for="retire-rate">Annual return (%)</label><input id="retire-rate" name="rate" type="number" inputmode="decimal" min="-50" max="100" step="any" value="6" required /></div>
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" for="retire-age retire-at retire-start retire-monthly retire-rate" aria-live="polite"></output>
+  </form>
+</div>
+
+<p class="fine-print">
+  These calculators give rough estimates for illustration only. Results assume a fixed rate, monthly compounding and
+  contributions at the end of each month, and they don’t account for taxes, fees or inflation. They aren’t tax,
+  investment or financial advice. Call us to discuss your situation.
+</p>

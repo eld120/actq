@@ -1,0 +1,85 @@
+// Financial calculators. Monthly compounding, end-of-month contributions.
+
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const money2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+// Future value of a starting balance plus monthly contributions.
+function futureValue(start, monthly, annualRatePct, months) {
+  const r = annualRatePct / 100 / 12;
+  if (r === 0) return start + monthly * months;
+  const growth = (1 + r) ** months;
+  return start * growth + monthly * ((growth - 1) / r);
+}
+
+const calculators = {
+  loan({ amount, rate, years }) {
+    const n = years * 12;
+    const r = rate / 100 / 12;
+    const payment = r === 0 ? amount / n : (amount * r) / (1 - (1 + r) ** -n);
+    const total = payment * n;
+    return [
+      ["Monthly payment", money2.format(payment)],
+      ["Total interest", money.format(total - amount)],
+      ["Total paid", money.format(total)],
+    ];
+  },
+
+  growth({ start, monthly, rate, years }) {
+    const months = years * 12;
+    const value = futureValue(start, monthly, rate, months);
+    const contributed = start + monthly * months;
+    return [
+      [`Balance after ${years} years`, money.format(value)],
+      ["You contribute", money.format(contributed)],
+      ["Growth", money.format(value - contributed)],
+    ];
+  },
+
+  goal({ target, start, rate, years }) {
+    const months = years * 12;
+    const r = rate / 100 / 12;
+    const startGrown = r === 0 ? start : start * (1 + r) ** months;
+    const remaining = target - startGrown;
+    if (remaining <= 0) return [["Monthly savings needed", "$0, you’re already on track"]];
+    const factor = r === 0 ? months : ((1 + r) ** months - 1) / r;
+    return [
+      ["Monthly savings needed", money2.format(remaining / factor)],
+      ["Goal", money.format(target)],
+    ];
+  },
+
+  retire({ age, retireAt, start, monthly, rate }) {
+    const years = retireAt - age;
+    if (years <= 0) return [["Check your ages", "Retirement age must be after your current age"]];
+    const value = futureValue(start, monthly, rate, years * 12);
+    return [
+      [`Estimated savings at ${retireAt}`, money.format(value)],
+      ["Years to retirement", String(years)],
+      ["Yearly income at a 4% withdrawal rate", money.format(value * 0.04)],
+    ];
+  },
+};
+
+function render(form) {
+  const output = form.querySelector("output");
+  if (!form.checkValidity()) {
+    output.replaceChildren(Object.assign(document.createElement("p"), { textContent: "Enter a value in every field to see results." }));
+    return;
+  }
+  const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, Number(v)]));
+  const rows = calculators[form.dataset.calc](values);
+  const dl = document.createElement("dl");
+  for (const [label, value] of rows) {
+    dl.append(
+      Object.assign(document.createElement("dt"), { textContent: label }),
+      Object.assign(document.createElement("dd"), { textContent: value }),
+    );
+  }
+  output.replaceChildren(dl);
+}
+
+for (const form of document.querySelectorAll("form[data-calc]")) {
+  form.addEventListener("input", () => render(form));
+  form.addEventListener("submit", (event) => event.preventDefault());
+  render(form);
+}

@@ -1,0 +1,38 @@
+---
+title: Contact
+heading: Contact us
+lead: Call, email or send a message and we’ll get back to you.
+description: Contact Accounteque Services in Northbrook, IL. Call 847-768-9100, email help@actq.com or send us a message.
+permalink: /contact/
+---
+<div class="contact">
+  <div class="contact__details">
+    <h2>Reach us directly</h2>
+    <dl class="details">
+      <dt>Phone</dt>
+      <dd><a href="{{ site.phoneHref }}">{{ site.phone }}</a></dd>
+      <dt>Fax</dt>
+      <dd>{{ site.fax }}</dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+      <dt>Office</dt>
+      <dd>
+        {%- if site.address.street %}{{ site.address.street }}<br />{% endif %}
+        {{ site.address.locality }}, {{ site.address.region }} {{ site.address.postalCode }}
+      </dd>
+      {%- if site.hours.length %}
+      <dt>Hours</dt>
+      <dd>{% for h in site.hours %}{{ h.days }}: {{ h.hours }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd>
+      {%- endif %}
+    </dl>
+    <div class="panel panel--tint">
+      <h3>Existing clients</h3>
+      <p>Send documents securely through the client portal rather than email.</p>
+      <a class="btn btn--outline" href="{{ site.portalUrl }}" rel="noopener">Client Login</a>
+    </div>
+  </div>
+  <div class="contact__form">
+    <h2>Send a message</h2>
+    {% include "partials/contact-form.njk" %}
+  </div>
+</div>
