@@ -56,10 +56,9 @@ export const calculators = {
     if (years <= 0) return [["Check your ages", "Retirement age must be after your current age"]];
     const value = futureValue(start, monthly, rate, years * 12);
     return [
-      [`Estimated savings at ${retireAt}`, money.format(value)],
+      [`Estimated savings at ${retireAt} (future dollars)`, money.format(value)],
       ["Years to retirement", String(years)],
-      ["Yearly income at a 4% withdrawal rate", money.format(value * 0.04)],
-      ["Note", "In future dollars, before inflation"],
+      ["Yearly income at a 4% withdrawal rate (future dollars)", money.format(value * 0.04)],
     ];
   },
 };

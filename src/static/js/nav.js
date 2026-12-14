@@ -9,5 +9,5 @@ if (menu?.hidePopover) {
     if (relatedTarget && !menu.contains(relatedTarget) && !relatedTarget.closest("[popovertarget]")) close();
   });
 
-  matchMedia("(min-width: 62rem)").addEventListener("change", (event) => event.matches && close());
+  matchMedia("(min-width: 62rem)") // $desktop in styles.scss.addEventListener("change", (event) => event.matches && close());
 }
