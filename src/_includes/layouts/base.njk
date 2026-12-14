@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {%- set pageTitle = (title + " | " + site.shortName) if title else (site.shortName + " | Tax & Accounting in " + site.address.locality + ", " + site.address.region) %}
+    {%- set pageDescription = description or ("Tax preparation, bookkeeping, payroll and financial planning for individuals and small businesses in " + site.address.locality + ", " + site.address.region + ". Call " + site.shortName + " at " + site.phone + ".") %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}" />
+    {%- if noindex %}
+    <meta name="robots" content="noindex" />
+    {%- else %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    {%- endif %}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:title" content="{{ pageTitle }}" />
+    <meta property="og:description" content="{{ pageDescription }}" />
+    <meta property="og:image" content="{{ site.url }}/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href="/static/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/static/css/styles.css?v={{ site.buildId }}" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="{{ site.themeColor }}" />
+
+    {%- if schema %}
+    {% include "partials/schema.njk" %}
+    {%- endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include "partials/header.njk" %}
+    <main id="main">{{ content | safe }}</main>
+    {% include "partials/footer.njk" %}
+    {%- for script in scripts %}
+    <script src="/static/js/{{ script }}?v={{ site.buildId }}" defer></script>
+    {%- endfor %}
+  </body>
+</html>

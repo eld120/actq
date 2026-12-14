@@ -1,0 +1,63 @@
+---
+title: Financial Calculators
+lead: Quick estimates for common money questions. Call us to talk through your own situation.
+description: Free loan payment, savings growth, savings goal and retirement calculators from Accounteque Services in Northbrook, IL.
+permalink: /calculators/
+scripts: [calculators.js]
+cta: true
+---
+{#- One labeled number input. Whole-number fields (years, ages) get a numeric keypad and step 1. #}
+{%- macro number(calc, name, label, value, min, max = none, whole = false) -%}
+<div class="field"><label for="{{ calc }}-{{ name }}">{{ label }}</label><input id="{{ calc }}-{{ name }}" name="{{ name }}" type="number" inputmode="{{ 'numeric' if whole else 'decimal' }}" min="{{ min }}"{% if max != none %} max="{{ max }}"{% endif %} step="{{ 1 if whole else 'any' }}" value="{{ value }}" required /></div>
+{%- endmacro %}
+<noscript><p class="notice">These calculators need JavaScript turned on in your browser.</p></noscript>
+
+<div class="calculators">
+  <form class="calc panel" data-calc="loan" aria-labelledby="loan-heading">
+    <h2 id="loan-heading">Loan &amp; mortgage payment</h2>
+    {{ number("loan", "amount", "Loan amount ($)", 250000, 0, none) }}
+    {{ number("loan", "rate", "Annual interest rate (%)", 6.5, 0, 100) }}
+    {{ number("loan", "years", "Term (years)", 30, 1, 50, whole=true) }}
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="growth" aria-labelledby="growth-heading">
+    <h2 id="growth-heading">Savings growth</h2>
+    {{ number("growth", "start", "Starting balance ($)", 10000, 0, none) }}
+    {{ number("growth", "monthly", "Monthly contribution ($)", 300, 0, none) }}
+    {{ number("growth", "rate", "Annual return (%)", 5, -50, 100) }}
+    {{ number("growth", "years", "Years", 10, 1, 80, whole=true) }}
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="goal" aria-labelledby="goal-heading">
+    <h2 id="goal-heading">Savings goal</h2>
+    {{ number("goal", "target", "Goal amount ($)", 50000, 0, none) }}
+    {{ number("goal", "start", "Already saved ($)", 5000, 0, none) }}
+    {{ number("goal", "rate", "Annual return (%)", 4, -50, 100) }}
+    {{ number("goal", "years", "Years to reach goal", 8, 1, 80, whole=true) }}
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" aria-live="polite"></output>
+  </form>
+
+  <form class="calc panel" data-calc="retire" aria-labelledby="retire-heading">
+    <h2 id="retire-heading">Retirement savings</h2>
+    <div class="field-row">
+      {{ number("retire", "age", "Current age", 40, 16, 100, whole=true) }}
+      {{ number("retire", "retireAt", "Retirement age", 67, 17, 100, whole=true) }}
+    </div>
+    {{ number("retire", "start", "Current retirement savings ($)", 100000, 0, none) }}
+    {{ number("retire", "monthly", "Monthly contribution ($)", 800, 0, none) }}
+    {{ number("retire", "rate", "Annual return (%)", 6, -50, 100) }}
+    <button class="btn btn--outline" type="submit">Calculate</button>
+    <output class="calc__result" aria-live="polite"></output>
+  </form>
+</div>
+
+<p class="fine-print">
+  These calculators give rough estimates for illustration only. Results assume a fixed rate, monthly compounding and
+  contributions at the end of each month, and they don’t account for taxes, fees or inflation. They aren’t tax,
+  investment or financial advice. Call us to discuss your situation.
+</p>

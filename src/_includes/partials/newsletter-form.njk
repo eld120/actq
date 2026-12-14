@@ -1,0 +1,24 @@
+<form class="form form--inline" action="{{ site.formEndpoint }}" method="POST">
+  <input type="hidden" name="_subject" value="Newsletter sign-up from actq.com" />
+  <input type="hidden" name="_next" value="{{ site.origin }}/subscribed/" />
+  <input type="hidden" name="_captcha" value="true" />
+
+  <div class="field">
+    <label for="newsletter-email">Email address</label>
+    <div class="inline-input">
+      <input id="newsletter-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="newsletter-note" />
+      <button class="btn" type="submit">Subscribe</button>
+    </div>
+  </div>
+
+  <div class="trap" aria-hidden="true">
+    <label for="newsletter-website">Leave this empty</label>
+    <input id="newsletter-website" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="field-note" id="newsletter-note">
+    You’ll receive occasional emails from {{ site.name }}. Unsubscribe any time with the link in each email,
+    by replying with “unlist” in the subject line, or by emailing
+    <a href="mailto:{{ site.newsletterEmail }}">{{ site.newsletterEmail }}</a>.
+  </p>
+</form>

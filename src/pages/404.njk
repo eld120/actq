@@ -1,11 +1,14 @@
 ---
-title: ACTQ 
-layout: page.njk
-permalink: 404.html
+title: Page not found
+heading: We couldn’t find that page
+permalink: /404.html
+noindex: true
+narrow: true
 ---
-
-
-<div class="text-center py-5" style=" height: 70vh">
-    <h1>Page Not Found</h1>
-    <p>Head back to the <a href="{{ '/' | url}}">Home Page</a></p>
-</div>
+<p>The page may have moved. These might help:</p>
+<ul>
+  {%- for item in site.nav %}
+  <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+  {%- endfor %}
+</ul>
+<p>Or call us at <a href="{{ site.phoneHref }}">{{ site.phone }}</a>.</p>
