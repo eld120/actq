@@ -4,7 +4,6 @@
     "no-trailing-whitespace": "off",
     "tel-non-breaking": "off",
     "void-style": "off",
-    "no-inline-style": "error",
-    "valid-id": ["error", { "relaxed": true }]
+    "no-inline-style": "error"
   }
 }

@@ -19,7 +19,7 @@
     "postalCode": {{ site.address.postalCode | dump | safe }},
     "addressCountry": "US"
   },
-  "areaServed": "Northbrook, IL",
+  "areaServed": "{{ site.address.locality }}, {{ site.address.region }}",
   "knowsAbout": ["Tax preparation", "Tax planning", "Bookkeeping", "Payroll", "Financial statements", "Business valuation"]
 }
 </script>

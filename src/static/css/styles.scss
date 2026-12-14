@@ -41,6 +41,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: 5.5rem; // keeps #anchor targets clear of the sticky header
 }
 
 body {
@@ -120,6 +121,10 @@ a {
 .plain {
   list-style: none;
   padding: 0;
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
 }
 
 .skip-link {
@@ -465,10 +470,9 @@ a {
 }
 
 .cards {
+  @extend .plain;
   display: grid;
   gap: 1.25rem;
-  list-style: none;
-  padding: 0;
   margin: 0;
 
   @media (min-width: 48rem) {
@@ -514,10 +518,9 @@ a {
 }
 
 .steps {
+  @extend .plain;
   display: grid;
   gap: 1.5rem;
-  list-style: none;
-  padding: 0;
   margin: 0;
   counter-reset: step;
 
@@ -640,7 +643,6 @@ a {
   gap: 1.5rem 2.5rem;
   padding-block: 2rem;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 5.5rem;
 
   &:first-child {
     padding-top: 0;
@@ -669,8 +671,7 @@ a {
     font-size: 1.15rem;
   }
 
-  h2 + h3,
-  span + h2 {
+  h2 + h3 {
     margin-top: 0;
   }
 
@@ -687,8 +688,7 @@ a {
 }
 
 .checklist {
-  list-style: none;
-  padding: 0;
+  @extend .plain;
 
   li {
     position: relative;
@@ -714,10 +714,6 @@ a {
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 
 .owner__photo img {
@@ -845,10 +841,6 @@ textarea {
   @media (min-width: 48rem) {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  h2 {
-    font-size: 1.35rem;
-  }
 }
 
 .calc {
@@ -858,6 +850,7 @@ textarea {
 
   h2 {
     margin: 0;
+    font-size: 1.35rem;
   }
 
   .btn {

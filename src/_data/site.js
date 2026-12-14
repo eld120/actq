@@ -1,20 +1,22 @@
 // Business details used across the whole site. Change them here, not in templates.
 
-const vercelEnv = process.env.VERCEL_ENV;
-const branchUrl = process.env.VERCEL_BRANCH_URL;
+const url = "https://www.actq.com";
+const phone = "847-768-9100";
+const { VERCEL_ENV, VERCEL_BRANCH_URL } = process.env;
 
 export default {
   name: "Accounteque Services, Inc",
   shortName: "Accounteque Services",
   tagline: "Experienced Accountants",
-  url: "https://www.actq.com",
+  themeColor: "#2d5a72", // matches --brand in styles.scss; also used by scripts/make-icons.js
+  url,
 
   // Where FormSubmit sends people after they submit (it needs an absolute URL).
   // Preview deploys send people back to the preview, production to actq.com.
-  origin: vercelEnv === "preview" && branchUrl ? `https://${branchUrl}` : "https://www.actq.com",
+  origin: VERCEL_ENV === "preview" && VERCEL_BRANCH_URL ? `https://${VERCEL_BRANCH_URL}` : url,
 
-  phone: "847-768-9100",
-  phoneHref: "tel:+18477689100",
+  phone,
+  phoneHref: `tel:+1${phone.replace(/\D/g, "")}`,
   fax: "847-890-6523",
   email: "help@actq.com",
   newsletterEmail: "na@actq.com",

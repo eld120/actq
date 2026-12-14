@@ -37,13 +37,12 @@ const calculators = {
 
   goal({ target, start, rate, years }) {
     const months = years * 12;
-    const r = rate / 100 / 12;
-    const startGrown = r === 0 ? start : start * (1 + r) ** months;
-    const remaining = target - startGrown;
+    const remaining = target - futureValue(start, 0, rate, months);
     if (remaining <= 0) return [["Monthly savings needed", "$0, you’re already on track"]];
-    const factor = r === 0 ? months : ((1 + r) ** months - 1) / r;
+    // What $1 a month grows to; divide the shortfall by it to get the monthly amount.
+    const perDollar = futureValue(0, 1, rate, months);
     return [
-      ["Monthly savings needed", money2.format(remaining / factor)],
+      ["Monthly savings needed", money2.format(remaining / perDollar)],
       ["Goal", money.format(target)],
     ];
   },

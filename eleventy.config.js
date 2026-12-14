@@ -2,6 +2,8 @@ import path from "node:path";
 import * as sass from "sass";
 import Image from "@11ty/eleventy-img";
 
+const output = "public";
+
 export default function (eleventyConfig) {
   // Sass: compile src/**/*.scss straight into the output (partials starting with "_" are skipped).
   eleventyConfig.addTemplateFormats("scss");
@@ -20,12 +22,12 @@ export default function (eleventyConfig) {
     },
   });
 
-  // Responsive images: AVIF/WebP/JPEG at several widths, hashed filenames, lazy by default.
+  // Responsive images: AVIF with a JPEG fallback at several widths, hashed filenames, lazy by default.
   eleventyConfig.addShortcode("image", async (src, alt, sizes = "100vw", options = {}) => {
     const metadata = await Image(`./src/photos/${src}`, {
       widths: [480, 800, 1200, 1600],
-      formats: ["avif", "webp", "jpeg"],
-      outputDir: "./public/img/",
+      formats: ["avif", "jpeg"],
+      outputDir: `./${output}/img/`,
       urlPath: "/img/",
     });
     const attributes = { alt, sizes, loading: options.eager ? "eager" : "lazy", decoding: "async" };
@@ -41,7 +43,7 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
-  eleventyConfig.addPassthroughCopy({ "src/assets/favicon.ico": "favicon.ico" });
+  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
   eleventyConfig.addPassthroughCopy("src/static/js");
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2":
@@ -51,7 +53,7 @@ export default function (eleventyConfig) {
   return {
     dir: {
       input: "src",
-      output: "public",
+      output,
     },
   };
 }

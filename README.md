@@ -24,8 +24,8 @@ Sass is compiled by Eleventy itself, so there's nothing else to run.
 | Layouts and shared pieces (header, footer, forms) | `src/_includes/` |
 | Styles | `src/static/css/styles.scss` |
 | Calculator logic | `src/static/js/calculators.js` |
-| Photos (resized to AVIF/WebP/JPEG at build time) | `src/photos/` |
-| Logo, favicon, share image (copied as-is) | `src/assets/` |
+| Photos (resized to AVIF and JPEG at build time) | `src/photos/` |
+| Logo, touch icon, share image (copied as-is) | `src/assets/` (favicon at `src/favicon.ico`) |
 | Security headers, caching, redirects | `vercel.json` |
 
 To regenerate the favicon, touch icon and share image after a logo change: `node scripts/make-icons.js scripts/logo-mark.png`.

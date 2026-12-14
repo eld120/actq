@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {%- set pageTitle = (title + " | " + site.shortName) if title else (site.shortName + " | Tax & Accounting in Northbrook, IL") %}
-    {%- set pageDescription = description or "Tax preparation, bookkeeping, payroll and planning for individuals and small businesses in Northbrook, IL. Call 847-768-9100." %}
+    {%- set pageTitle = (title + " | " + site.shortName) if title else (site.shortName + " | Tax & Accounting in " + site.address.locality + ", " + site.address.region) %}
+    {%- set pageDescription = description or ("Tax preparation, bookkeeping, payroll and financial planning for individuals and small businesses in " + site.address.locality + ", " + site.address.region + ". Call " + site.shortName + " at " + site.phone + ".") %}
     <title>{{ pageTitle }}</title>
     <meta name="description" content="{{ pageDescription }}" />
     {%- if noindex %}
@@ -28,9 +28,9 @@
     <link rel="stylesheet" href="/static/css/styles.css?v={{ site.buildId }}" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <meta name="theme-color" content="#2d5a72" />
+    <meta name="theme-color" content="{{ site.themeColor }}" />
 
-    {%- if page.url == "/" %}
+    {%- if schema %}
     {% include "partials/schema.njk" %}
     {%- endif %}
   </head>

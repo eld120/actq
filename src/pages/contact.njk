@@ -2,7 +2,8 @@
 title: Contact
 heading: Contact us
 lead: Call, email or send a message and we’ll get back to you.
-description: Contact Accounteque Services in Northbrook, IL. Call 847-768-9100, email help@actq.com or send us a message.
+eleventyComputed:
+  description: "Contact {{ site.shortName }} in {{ site.address.locality }}, {{ site.address.region }}. Call {{ site.phone }}, email {{ site.email }} or send us a message."
 permalink: /contact/
 ---
 <div class="contact">
