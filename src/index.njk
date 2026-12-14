@@ -5,7 +5,6 @@ description: Tax preparation, bookkeeping, payroll and financial planning for in
 <section class="hero">
   <div class="wrap hero__inner">
     <div class="hero__text">
-      <p class="eyebrow">Northbrook, IL · Individuals &amp; small businesses</p>
       <h1>Tax preparation and accounting you can count on</h1>
       <p class="lead">
         Thousands of federal and state returns prepared and filed for local families and small businesses.
@@ -15,7 +14,6 @@ description: Tax preparation, bookkeeping, payroll and financial planning for in
         <a class="btn btn--lg" href="{{ site.phoneHref }}">{% include "partials/icon-phone.njk" %}Call {{ site.phone }}</a>
         <a class="btn btn--lg btn--outline" href="/contact/">Send a message</a>
       </div>
-      <p class="hero__portal">Already a client? <a href="{{ site.portalUrl }}" rel="noopener">Log in to the client portal</a></p>
     </div>
     <div class="hero__media">
       {% image "hero-tax-help.jpg", "", "(min-width: 60rem) 45vw, 100vw", { eager: true } %}
@@ -86,7 +84,9 @@ description: Tax preparation, bookkeeping, payroll and financial planning for in
       <div class="panel">
         <h3>Prefer to file online yourself?</h3>
         <p>Use our trusted partner {{ site.affiliate.name }} to prepare and e-file your own return.</p>
-        <a class="btn btn--outline" href="{{ site.affiliate.url }}" rel="noopener sponsored">File with {{ site.affiliate.name }}</a>
+        <a class="affiliate-logo" href="{{ site.affiliate.url }}" rel="noopener sponsored">
+          <img src="/assets/1040-logo.png" width="280" height="55" alt="File your taxes online with {{ site.affiliate.name }}" loading="lazy" />
+        </a>
       </div>
     </div>
   </div>
