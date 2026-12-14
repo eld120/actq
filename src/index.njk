@@ -7,12 +7,12 @@ schema: true
     <div class="hero__text">
       <h1>Tax preparation and accounting you can count on</h1>
       <p class="lead">
-        Thousands of federal and state returns prepared and filed for local families and small businesses.
+        Thousands of federal and state returns prepared and filed for families and small businesses in {{ site.address.locality }}, {{ site.address.region }}.
         Tax rules keep changing, so let an experienced accountant find the deductions that matter to you.
       </p>
       <div class="btn-group">
         <a class="btn btn--lg" href="{{ site.phoneHref }}">{% include "partials/icon-phone.njk" %}Call {{ site.phone }}</a>
-        <a class="btn btn--lg btn--outline" href="/contact/">Send a message</a>
+        <a class="btn btn--lg btn--outline" href="/contact/#message">Send a message</a>
       </div>
     </div>
     <div class="hero__media">
@@ -53,7 +53,7 @@ schema: true
     <ol class="steps">
       <li>
         <h3>Get in touch</h3>
-        <p>Call <a href="{{ site.phoneHref }}">{{ site.phone }}</a> or <a href="/contact/">send a message</a>. Tell us what you need help with.</p>
+        <p>Call <a href="{{ site.phoneHref }}">{{ site.phone }}</a> or <a href="/contact/#message">send a message</a>. Tell us what you need help with.</p>
       </li>
       <li>
         <h3>Share documents securely</h3>
@@ -73,7 +73,7 @@ schema: true
     <div class="resources">
       <div class="panel">
         <h3>Financial calculators</h3>
-        <p>Work out loan payments, how savings grow, or whether you’re on track for retirement.</p>
+        <p>Work out loan payments, see how savings grow, or estimate your retirement savings.</p>
         <a class="btn btn--outline" href="/calculators/">Try the calculators</a>
       </div>
       <div class="panel">
@@ -87,6 +87,7 @@ schema: true
         <span class="affiliate-logo">
           <img src="/assets/1040-logo.png" width="280" height="55" alt="{{ site.affiliate.name }}" loading="lazy" />
         </span>
+        <small class="fine-print">We may earn a referral fee if you file through this link.</small>
       </a>
     </div>
   </div>

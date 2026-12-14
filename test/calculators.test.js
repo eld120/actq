@@ -19,6 +19,10 @@ test("loan: 0% interest splits the amount evenly", () => {
   assert.equal(result(calculators.loan({ amount: 12000, rate: 0, years: 5 }), "Monthly payment"), "$200.00");
 });
 
+test("growth: says '1 year', not '1 years'", () => {
+  assert.ok(calculators.growth({ start: 100, monthly: 0, rate: 0, years: 1 }).some(([label]) => label === "Balance after 1 year"));
+});
+
 test("growth: $10,000 at 5% for 10 years with no deposits grows to $16,470", () => {
   assert.equal(result(calculators.growth({ start: 10000, monthly: 0, rate: 5, years: 10 }), "Balance"), "$16,470");
 });
@@ -30,7 +34,10 @@ test("growth: $100 a month at 6% for 30 years grows to $100,452", () => {
 });
 
 test("goal: $100,452 in 30 years at 6% takes $100 a month", () => {
-  assert.equal(result(calculators.goal({ target: 100451.5, start: 0, rate: 6, years: 30 }), "Monthly savings needed"), "$100.00");
+  const rows = calculators.goal({ target: 100451.5, start: 0, rate: 6, years: 30 });
+  assert.equal(result(rows, "Monthly savings needed"), "$100.00");
+  assert.equal(result(rows, "You put in"), "$36,000");
+  assert.equal(result(rows, "Growth"), "$64,452");
 });
 
 test("goal: already on track when savings alone reach the goal", () => {

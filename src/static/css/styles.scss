@@ -19,6 +19,7 @@
   --tint: #f2efe8;
   --line: #ddd8ce;
   --focus: #e0a422;
+  --focus-ring: var(--brand-dark);
 
   --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 10px;
@@ -106,7 +107,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -195,6 +196,10 @@ a[href^="tel:"] {
   }
 }
 
+.btn--sm {
+  padding-inline: 0.7em;
+}
+
 .btn--lg {
   min-height: 3.25rem;
   padding-inline: 1.5em;
@@ -254,7 +259,7 @@ a[href^="tel:"] {
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.4rem, 2vw, 1rem);
   min-height: 4.5rem;
 }
 
@@ -262,7 +267,16 @@ a[href^="tel:"] {
   margin-right: auto;
 
   img {
-    width: clamp(150px, 38vw, 210px);
+    width: clamp(112px, 34vw, 210px);
+  }
+}
+
+// Phones and tablets: Client Login sits in the header bar (on desktop it's part of the nav).
+.header-login {
+  white-space: nowrap;
+
+  @media (min-width: 62rem) {
+    display: none;
   }
 }
 
@@ -275,13 +289,9 @@ a[href^="tel:"] {
   white-space: nowrap;
 
   @media (max-width: 30rem) {
-    span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
 
     .icon {
       width: 1.5rem;
@@ -304,6 +314,22 @@ a[href^="tel:"] {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (max-width: 30rem) {
+  .nav-toggle {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+
+  // Text that phones hide visually but screen readers still announce.
+  .sm-hide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 // Mobile: the nav is a popover sheet (no JavaScript needed).
@@ -344,6 +370,50 @@ a[href^="tel:"] {
       color: var(--brand);
       box-shadow: inset 4px 0 0 var(--brand);
       padding-left: 0.85rem;
+    }
+  }
+}
+
+// Browsers without popover support (Safari 16 and older) would show the whole sheet
+// inside the sticky header. Show the links as a simple row under the logo instead.
+@supports not selector(:popover-open) {
+  @media (max-width: 61.99rem) {
+    .site-header__inner {
+      flex-wrap: wrap;
+    }
+
+    .nav-toggle,
+    .site-nav__top,
+    .site-nav__portal {
+      display: none;
+    }
+
+    .site-nav[popover] {
+      position: static;
+      width: 100%;
+      height: auto;
+      padding: 0 0 0.5rem;
+      border: 0;
+      background: none;
+      box-shadow: none;
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 0.9rem;
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      li a {
+        padding: 0.5rem 0;
+        border: 0;
+
+        &[aria-current="page"] {
+          padding-left: 0;
+          box-shadow: inset 0 -3px 0 var(--brand);
+        }
+      }
     }
   }
 }
@@ -583,6 +653,10 @@ a[href^="tel:"] {
   }
 }
 
+.panel--link .fine-print {
+  margin-top: 0.5rem;
+}
+
 .affiliate-logo {
   display: block;
   padding: 0.75rem 1rem;
@@ -689,11 +763,19 @@ a[href^="tel:"] {
   }
 }
 
+.jump-links {
+  margin-bottom: 2rem;
+}
+
 .service__media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; // shorter on phones so the text comes sooner
   object-fit: cover;
   border-radius: var(--radius);
+
+  @media (min-width: 60rem) {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .checklist {
@@ -806,6 +888,10 @@ textarea {
   &:focus-visible {
     border-color: var(--brand);
   }
+
+  &[aria-invalid="true"] {
+    border: 2px solid #b3261e;
+  }
 }
 
 textarea {
@@ -905,6 +991,7 @@ textarea {
 // ---------- Footer ----------
 
 .site-footer {
+  --focus-ring: var(--focus);
   padding-top: var(--space);
   background: var(--ink);
   color: #d6dde0;
@@ -919,6 +1006,11 @@ textarea {
 
   li {
     margin-bottom: 0.3rem;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.4rem;
   }
 }
 
