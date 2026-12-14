@@ -11,7 +11,7 @@ function futureValue(start, monthly, annualRatePct, months) {
   return start * growth + monthly * ((growth - 1) / r);
 }
 
-const calculators = {
+export const calculators = {
   loan({ amount, rate, years }) {
     const n = years * 12;
     const r = rate / 100 / 12;
@@ -77,7 +77,8 @@ function render(form) {
   output.replaceChildren(dl);
 }
 
-for (const form of document.querySelectorAll("form[data-calc]")) {
+// Wire up the forms (skipped when the math is imported by the tests in Node).
+for (const form of globalThis.document?.querySelectorAll("form[data-calc]") ?? []) {
   form.addEventListener("input", () => render(form));
   form.addEventListener("submit", (event) => event.preventDefault());
   render(form);

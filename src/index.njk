@@ -81,13 +81,13 @@ schema: true
         <p>Stay alert to tax and accounting news that affects you. Sign up for our client newsletter.</p>
         {% include "partials/newsletter-form.njk" %}
       </div>
-      <div class="panel">
+      <a class="panel panel--link" href="{{ site.affiliate.url }}" rel="noopener sponsored">
         <h3>Prefer to file online yourself?</h3>
         <p>Use our trusted partner {{ site.affiliate.name }} to prepare and e-file your own return.</p>
-        <a class="affiliate-logo" href="{{ site.affiliate.url }}" rel="noopener sponsored">
-          <img src="/assets/1040-logo.png" width="280" height="55" alt="File your taxes online with {{ site.affiliate.name }}" loading="lazy" />
-        </a>
-      </div>
+        <span class="affiliate-logo">
+          <img src="/assets/1040-logo.png" width="280" height="55" alt="{{ site.affiliate.name }}" loading="lazy" />
+        </span>
+      </a>
     </div>
   </div>
 </section>

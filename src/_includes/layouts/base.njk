@@ -40,7 +40,7 @@
     <main id="main">{{ content | safe }}</main>
     {% include "partials/footer.njk" %}
     {%- for script in scripts %}
-    <script src="/static/js/{{ script }}?v={{ site.buildId }}" defer></script>
+    <script type="module" src="/static/js/{{ script }}?v={{ site.buildId }}"></script>
     {%- endfor %}
   </body>
 </html>

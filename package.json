@@ -12,7 +12,8 @@
     "start": "npm run dev",
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "check": "npm run build && html-validate \"public/**/*.html\" && node scripts/check-links.js public"
+    "test": "node --test",
+    "check": "npm test && npm run build && html-validate \"public/**/*.html\" && node scripts/check-links.js public"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
