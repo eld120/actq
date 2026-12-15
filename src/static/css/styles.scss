@@ -1001,8 +1001,7 @@ textarea {
   padding-bottom: 2.5rem;
 
   @media (min-width: 48rem) {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
+    grid-template-columns: 1.3fr 1fr 1.2fr;
   }
 }
 
