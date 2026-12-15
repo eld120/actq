@@ -569,10 +569,6 @@ $desktop: 62rem; // keep in sync with src/static/js/nav.js
   }
 }
 
-.panel--tint {
-  background: var(--tint);
-}
-
 .steps {
   @extend .plain;
   display: grid;
@@ -702,9 +698,9 @@ $desktop: 62rem; // keep in sync with src/static/js/nav.js
   }
 }
 
-// Narrow pages keep a readable line length but stay aligned with the page heading.
-.page-body--narrow > * {
-  max-width: 48rem;
+// Text pages: heading and body share one centered, readable column.
+.wrap--narrow {
+  --wrap: calc(46rem + 2 * var(--gutter));
 }
 
 .service {
@@ -1005,7 +1001,8 @@ textarea {
   padding-bottom: 2.5rem;
 
   @media (min-width: 48rem) {
-    grid-template-columns: 1.3fr 1fr 1.2fr;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
   }
 }
 

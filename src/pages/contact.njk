@@ -26,11 +26,6 @@ permalink: /contact/
       <dd>{% for h in site.hours %}{{ h.days }}: {{ h.hours }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd>
       {%- endif %}
     </dl>
-    <div class="panel panel--tint">
-      <h3>Existing clients</h3>
-      <p>Send documents securely through the client portal rather than email.</p>
-      <a class="btn btn--outline" href="{{ site.portalUrl }}" rel="noopener">Client Login</a>
-    </div>
   </div>
   <div class="contact__form">
     <h2 id="message">Send a message</h2>
