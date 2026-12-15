@@ -6,19 +6,20 @@
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "start": "npm run dev",
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "check": "npm run build && html-validate \"public/**/*.html\" && node scripts/check-links.js public"
+    "test": "node --test \"test/*.test.js\"",
+    "check": "npm test && npm run build && html-validate \"public/**/*.html\" && node scripts/check-links.js public"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-img": "^7.1.1",
     "@fontsource-variable/source-sans-3": "^5.3.2",
-    "html-validate": "^11.28.0",
+    "html-validate": "^11.29.0",
     "sass": "^1.109.0"
   }
 }

@@ -2,14 +2,14 @@
 layout: layouts/base.njk
 ---
 <div class="page-head">
-  <div class="wrap">
+  <div class="wrap{% if narrow %} wrap--narrow{% endif %}">
     <h1>{{ heading or title }}</h1>
     {%- if lead %}
     <p class="lead">{{ lead }}</p>
     {%- endif %}
   </div>
 </div>
-<div class="wrap page-body{% if narrow %} page-body--narrow{% endif %}">
+<div class="wrap page-body{% if narrow %} wrap--narrow{% endif %}">
   {{ content | safe }}
 </div>
 {%- if cta %}

@@ -19,6 +19,7 @@
   --tint: #f2efe8;
   --line: #ddd8ce;
   --focus: #e0a422;
+  --focus-ring: var(--brand-dark);
 
   --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 10px;
@@ -106,7 +107,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -195,6 +196,10 @@ a[href^="tel:"] {
   }
 }
 
+.btn--sm {
+  padding-inline: 0.7em;
+}
+
 .btn--lg {
   min-height: 3.25rem;
   padding-inline: 1.5em;
@@ -254,7 +259,7 @@ a[href^="tel:"] {
 .site-header__inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.4rem, 2vw, 1rem);
   min-height: 4.5rem;
 }
 
@@ -262,8 +267,15 @@ a[href^="tel:"] {
   margin-right: auto;
 
   img {
-    width: clamp(150px, 38vw, 210px);
+    width: clamp(112px, 34vw, 210px);
   }
+}
+
+$desktop: 62rem; // keep in sync with src/static/js/nav.js
+
+.header-login {
+  gap: 0; // its two words are separate flex items; the space comes from the &nbsp;
+  white-space: nowrap;
 }
 
 .header-phone {
@@ -275,19 +287,20 @@ a[href^="tel:"] {
   white-space: nowrap;
 
   @media (max-width: 30rem) {
-    span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
 
     .icon {
       width: 1.5rem;
       height: 1.5rem;
     }
   }
+}
+
+// The Menu button comes before the nav in the HTML but sits at the end of the bar.
+.nav-toggle {
+  order: 1;
 }
 
 .nav-toggle,
@@ -306,44 +319,51 @@ a[href^="tel:"] {
   cursor: pointer;
 }
 
-// Mobile: the nav is a popover sheet (no JavaScript needed).
+// Text that phones hide visually but screen readers still announce.
+@media (max-width: 30rem) {
+  .sm-hide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 .site-nav {
-  &[popover] {
-    inset: 0 0 auto auto;
-    width: min(20rem, 100vw);
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    padding: 1rem var(--gutter) 2rem;
-    border: 0;
-    border-left: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: var(--shadow);
-  }
-
-  &::backdrop {
-    background: rgb(27 38 44 / 40%);
-  }
-
   ul {
     list-style: none;
-    margin: 1rem 0 1.5rem;
+    margin: 0;
     padding: 0;
   }
 
   li a {
     display: block;
-    padding: 0.7rem 0.25rem;
-    border-bottom: 1px solid var(--line);
     color: var(--ink);
     font-weight: 600;
     text-decoration: none;
+  }
+}
+
+// The nav as a row of links: desktop, and phones whose browser lacks popover support.
+@mixin nav-row {
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  li a {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+
+    &:hover {
+      background: var(--brand-soft);
+    }
 
     &[aria-current="page"] {
-      color: var(--brand);
-      box-shadow: inset 4px 0 0 var(--brand);
-      padding-left: 0.85rem;
+      box-shadow: inset 0 -3px 0 var(--brand);
+      border-radius: 0;
     }
   }
 }
@@ -359,63 +379,99 @@ a[href^="tel:"] {
   font-size: 1.25rem;
 }
 
-.site-nav__portal {
-  width: 100%;
+// Phones and tablets: the nav is a sheet opened by the Menu button (popover, no JavaScript needed).
+@supports selector(:popover-open) {
+  @media not all and (min-width: $desktop) {
+    .site-nav {
+      &[popover] {
+        inset: 0 0 auto auto;
+        width: min(20rem, 100vw);
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        padding: 1rem var(--gutter) 2rem;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow);
+      }
+
+      &::backdrop {
+        background: rgb(27 38 44 / 40%);
+      }
+
+      ul {
+        margin-top: 1rem;
+      }
+
+      li a {
+        padding: 0.7rem 0.25rem;
+        border-bottom: 1px solid var(--line);
+
+        &[aria-current="page"] {
+          color: var(--brand);
+          box-shadow: inset 4px 0 0 var(--brand);
+          padding-left: 0.85rem;
+        }
+      }
+    }
+  }
 }
 
-@media (min-width: 62rem) {
+// Without popover support (Safari 16 and older) the sheet would fill the sticky header,
+// so show the links as a row under the logo instead.
+@supports not selector(:popover-open) {
+  @media not all and (min-width: $desktop) {
+    .site-header__inner {
+      flex-wrap: wrap;
+    }
+
+    .nav-toggle,
+    .site-nav__top {
+      display: none;
+    }
+
+    .site-nav {
+      order: 1;
+      width: 100%;
+      padding-bottom: 0.5rem;
+      @include nav-row;
+
+      ul {
+        margin-inline: -0.75rem; // line the link text up with the logo
+      }
+    }
+  }
+}
+
+@media (min-width: $desktop) {
   .nav-toggle,
-  .nav-close,
   .site-nav__top {
     display: none;
   }
 
-  .header-phone {
-    order: 2;
-  }
-
-  .site-nav,
+  // Undo the browser's built-in popover styles so the nav sits inline in the header.
   .site-nav[popover] {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
+    display: block;
     position: static;
     inset: auto;
     width: auto;
     height: auto;
+    margin: 0;
     padding: 0;
     border: 0;
     background: none;
-    box-shadow: none;
+    color: inherit;
     overflow: visible;
-
-    ul {
-      display: flex;
-      gap: 0.25rem;
-      margin: 0;
-    }
-
-    li a {
-      padding: 0.5rem 0.75rem;
-      border: 0;
-      border-radius: var(--radius);
-
-      &:hover {
-        background: var(--brand-soft);
-      }
-
-      &[aria-current="page"] {
-        padding-left: 0.75rem;
-        box-shadow: inset 0 -3px 0 var(--brand);
-        border-radius: 0;
-      }
-    }
+    @include nav-row;
   }
+}
 
-  .site-nav__portal {
-    width: auto;
-    order: 3;
-  }
+// Dark sections get the gold focus ring; the default dark ring wouldn't show on them.
+.site-footer,
+.cta-band {
+  --focus-ring: var(--focus);
 }
 
 // ---------- Sections ----------
@@ -513,10 +569,6 @@ a[href^="tel:"] {
   }
 }
 
-.panel--tint {
-  background: var(--tint);
-}
-
 .steps {
   @extend .plain;
   display: grid;
@@ -570,17 +622,29 @@ a[href^="tel:"] {
   }
 }
 
+// A whole panel that is one link (the 1040.com affiliate card).
+.panel--link {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    color: inherit;
+    border-color: var(--brand);
+    box-shadow: var(--shadow);
+  }
+
+  .fine-print {
+    margin-top: 0.5rem;
+  }
+}
+
 .affiliate-logo {
   display: block;
   padding: 0.75rem 1rem;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 0.15s;
-
-  &:hover {
-    border-color: var(--brand);
-  }
 
   img {
     width: 220px;
@@ -634,8 +698,9 @@ a[href^="tel:"] {
   }
 }
 
-.page-body--narrow {
-  max-width: 48rem;
+// Text pages: heading and body share one centered, readable column.
+.wrap--narrow {
+  --wrap: calc(46rem + 2 * var(--gutter));
 }
 
 .service {
@@ -680,11 +745,19 @@ a[href^="tel:"] {
   }
 }
 
+.jump-links {
+  margin-bottom: 2rem;
+}
+
 .service__media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; // shorter on phones so the text comes sooner
   object-fit: cover;
   border-radius: var(--radius);
+
+  @media (min-width: 60rem) {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .checklist {
@@ -796,6 +869,10 @@ textarea {
 
   &:focus-visible {
     border-color: var(--brand);
+  }
+
+  &[aria-invalid="true"] {
+    border: 2px solid #b3261e;
   }
 }
 
@@ -910,6 +987,11 @@ textarea {
 
   li {
     margin-bottom: 0.3rem;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.4rem;
   }
 }
 
