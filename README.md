@@ -4,7 +4,7 @@ Website for [actq.com](https://www.actq.com/): a static site built with [Elevent
 
 ## Local development
 
-Requires Node 22+ (see `.nvmrc`).
+Requires Node 24+ (see `.nvmrc`).
 
 ```sh
 npm install
